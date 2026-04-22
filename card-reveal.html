@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Forest Sacred Cards</title>
+<style>
+:root {
+  --f-green:      #34776c;
+  --f-green-dark: #245950;
+  --f-teal:       #079b7f;
+  --f-lime:       #c5ff70;
+  --f-cyan:       #30d3ff;
+  --f-cta-text:   #054442;
+  --f-panel:      rgba(225,245,238,0.87);
+  --f-panel-b:    rgba(255,255,255,0.9);
+  --f-tab-bg:     rgba(235,248,241,0.75);
+  --f-text-1:     #1a1a1a;
+  --f-text-2:     #3a3a3a;
+  --f-text-3:     #5b5b5b;
+  --f-text-4:     rgba(90,90,90,0.55);
+  --card-w:       124px;
+  --card-h:       164px;
+  --card-r:       17px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.72) 0%, rgba(255,255,255,.72) 100%),
+    linear-gradient(180deg, rgb(90,199,130) 0%, rgb(0,151,126) 100%);
+  background-attachment: fixed;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh; min-height: 100dvh;
+  overflow-x: hidden;
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  user-select: none; -webkit-tap-highlight-color: transparent;
+}
+
+/* ─── SOFT BOKEH BLOBS ───────────────────────────────────── */
+.aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.aurora-blob {
+  position: absolute; border-radius: 50%; filter: blur(70px);
+  animation: blobDrift var(--dur,20s) var(--delay,0s) ease-in-out infinite alternate;
+}
+.aurora-blob:nth-child(1) {
+  width: 55vw; height: 55vw;
+  background: radial-gradient(circle, rgba(197,255,112,.25), transparent 70%);
+  top: -10%; left: -5%; --dur: 22s;
+}
+.aurora-blob:nth-child(2) {
+  width: 45vw; height: 45vw;
+  background: radial-gradient(circle, rgba(48,211,255,.18), transparent 70%);
+  bottom: 5%; right: -8%; --dur: 26s; --delay: -9s;
+}
+.aurora-blob:nth-child(3) {
+  width: 35vw; height: 35vw;
+  background: radial-gradient(circle, rgba(52,119,108,.15), transparent 70%);
+  top: 45%; left: 35%; --dur: 18s; --delay: -5s;
+}
+@keyframes blobDrift {
+  from { opacity: .7; transform: translate(0,0) scale(1); }
+  to   { opacity: 1;  transform: translate(3vw,-4vh) scale(1.1); }
+}
+
+/* ─── LAYOUT ─────────────────────────────────────────────── */
+.page {
+  position: relative; z-index: 10;
+  width: 100%; max-width: 560px;
+  padding: 44px 20px 52px;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+/* ─── HEADER ─────────────────────────────────────────────── */
+.header { text-align: center; margin-bottom: 28px; }
+
+.header-eyebrow {
+  font-size: 12px; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--f-teal); margin-bottom: 6px; opacity: .8;
+}
+
+.header-title {
+  font-size: clamp(20px, 5vw, 26px);
+  font-weight: 700; letter-spacing: -.4px; color: var(--f-text-1);
+}
+
+.header-desc {
+  font-size: 13px; color: var(--f-text-3);
+  margin-top: 6px; letter-spacing: -.1px;
+}
+
+/* ─── CARDS GRID ─────────────────────────────────────────── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, var(--card-w));
+  grid-auto-rows: var(--card-h);
+  gap: 10px; margin-bottom: 28px; position: relative;
+}
+
+.grid-aura {
+  position: absolute; inset: -16px; border-radius: 24px;
+  pointer-events: none;
+  animation: gridPulse 3.5s ease-in-out infinite;
+}
+@keyframes gridPulse {
+  0%,100% { box-shadow: 0 0 30px rgba(52,119,108,.08), 0 8px 32px rgba(0,0,0,.06); }
+  50%      { box-shadow: 0 0 50px rgba(52,119,108,.16), 0 8px 40px rgba(0,0,0,.08); }
+}
+
+/* ─── CARD WRAPPER & FLIP ────────────────────────────────── */
+.card-wrap {
+  width: var(--card-w); height: var(--card-h);
+  min-width: var(--card-w); min-height: var(--card-h);
+  perspective: 900px; position: relative;
+  align-self: start;
+  animation: cardFloat 5s ease-in-out infinite;
+}
+.card-wrap:nth-child(1){ animation-delay: 0.00s; }
+.card-wrap:nth-child(2){ animation-delay: 0.35s; }
+.card-wrap:nth-child(3){ animation-delay: 0.70s; }
+.card-wrap:nth-child(4){ animation-delay: 1.05s; }
+.card-wrap:nth-child(5){ animation-delay: 0.18s; }
+.card-wrap:nth-child(6){ animation-delay: 0.53s; }
+.card-wrap:nth-child(7){ animation-delay: 0.88s; }
+.card-wrap:nth-child(8){ animation-delay: 1.23s; }
+
+@keyframes cardFloat {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+.card-wrap.revealed { animation: none !important; }
+
+.card-inner {
+  width: var(--card-w); height: var(--card-h);
+  position: relative; transform-style: preserve-3d;
+  transition: transform .85s cubic-bezier(.42,0,.18,1.2);
+  will-change: transform;
+}
+.card-inner.flip { transform: rotateY(180deg); }
+
+.card-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: var(--card-r); overflow: hidden;
+}
+
+/* ─── CARD BACK ──────────────────────────────────────────── */
+.card-back {
+  background: linear-gradient(180deg, #d8f5ea 5.578%, #ffffff 122.71%);
+  border: 0.869px solid #e1f5ee;
+  box-shadow: 0px 9.789px 15.402px 0px rgba(0,0,0,.13);
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* inner border frame */
+.card-back::before {
+  content: ''; position: absolute; inset: 8px;
+  border: 0.653px solid #cbe6dd; border-radius: 12px;
+  pointer-events: none;
+}
+
+
+/* glow pulse */
+.card-back-glow {
+  position: absolute; inset: -2px; border-radius: calc(var(--card-r) + 2px);
+  border: 1.5px solid transparent;
+  animation: backGlow 3s ease-in-out infinite; pointer-events: none;
+}
+.card-wrap:nth-child(3n)   .card-back-glow { animation-delay: -1s; }
+.card-wrap:nth-child(3n+1) .card-back-glow { animation-delay: -2s; }
+
+@keyframes backGlow {
+  0%,100% { box-shadow: 0 0 10px rgba(52,119,108,.08); border-color: rgba(203,230,221,.4); }
+  50%      { box-shadow: 0 0 24px rgba(52,119,108,.22), 0 0 48px rgba(197,255,112,.1); border-color: rgba(52,119,108,.28); }
+}
+
+/* question mark */
+.card-back-mark {
+  font-size: 50px; font-weight: 900; line-height: 1;
+  color: rgba(140,189,171,0.87);
+  font-family: -apple-system, 'SF Pro Rounded', BlinkMacSystemFont, sans-serif;
+  position: relative; z-index: 2;
+  animation: markPulse 3s ease-in-out infinite;
+}
+@keyframes markPulse {
+  0%,100% { opacity: .75; transform: scale(.94); }
+  50%      { opacity: 1;   transform: scale(1.04); }
+}
+
+
+/* ─── CARD FRONT ─────────────────────────────────────────── */
+.card-front {
+  transform: rotateY(180deg);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 6px;
+  padding: 12px 8px 10px;
+  background: var(--f-panel);
+  border: 1px solid var(--f-panel-b);
+  box-shadow: 0px 9.789px 15.402px 0px rgba(0,0,0,.13);
+}
+
+/* reveal shine burst */
+.card-front-shine {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  border-radius: var(--card-r);
+  background: radial-gradient(circle at 50% 40%, rgba(255,255,255,.8), transparent 65%);
+  animation: fshine .55s ease-out forwards;
+}
+@keyframes fshine {
+  0%  { opacity: .9; transform: scale(.5); }
+  100%{ opacity: 0;  transform: scale(1.5); }
+}
+
+.card-img {
+  width: 76px; height: 76px;
+  object-fit: contain; position: relative; z-index: 2;
+  filter: drop-shadow(0 3px 8px rgba(0,0,0,.14));
+  animation: imgFloat 3s ease-in-out infinite;
+}
+@keyframes imgFloat {
+  0%,100%{ transform: translateY(0); }
+  50%    { transform: translateY(-4px); }
+}
+
+.card-name {
+  font-size: 8.5px; font-weight: 600;
+  color: var(--f-text-2); text-align: center;
+  letter-spacing: -.1px; line-height: 1.35;
+  position: relative; z-index: 2;
+  padding: 0 4px;
+}
+
+/* soft glow on revealed card */
+.card-halo {
+  position: absolute; inset: -10px; border-radius: 20px;
+  pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, rgba(52,119,108,.18), transparent 70%);
+  animation: haloReveal 1s ease-out .65s forwards;
+}
+@keyframes haloReveal {
+  from { opacity: 0; transform: scale(.5); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.card-wrap.revealed .card-halo {
+  animation: haloReveal 1s ease-out .65s forwards, haloPulse 3.5s ease-in-out 1.65s infinite;
+}
+@keyframes haloPulse { 0%,100%{ opacity: .5; } 50%{ opacity: 1; } }
+
+/* ─── CARD PARTICLES CANVAS ──────────────────────────────── */
+.card-px-canvas {
+  position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  border-radius: var(--card-r);
+}
+
+/* ─── BUTTON SECTION ─────────────────────────────────────── */
+.btn-section {
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+  width: 100%;
+}
+
+/* ─── REVEAL BUTTON ──────────────────────────────────────── */
+.reveal-btn {
+  position: relative; background: none; border: none;
+  cursor: pointer; outline: none; padding: 0;
+  width: 220px; height: 56px;
+}
+.reveal-btn:disabled { cursor: not-allowed; opacity: .4; pointer-events: none; }
+
+/* ripple rings */
+.btn-ring {
+  position: absolute; border-radius: 28px;
+  border: 1.5px solid rgba(52,119,108,.22);
+  pointer-events: none;
+  animation: btnRingExpand 2.8s ease-out infinite;
+}
+.btn-ring:nth-child(1){ inset: -7px;  animation-delay: 0s; }
+.btn-ring:nth-child(2){ inset: -15px; animation-delay: .93s; }
+.btn-ring:nth-child(3){ inset: -25px; animation-delay: 1.86s; }
+
+@keyframes btnRingExpand {
+  0%  { opacity: .65; transform: scale(.94); }
+  100%{ opacity: 0;   transform: scale(1.07); }
+}
+
+.btn-body {
+  position: absolute; inset: 0; border-radius: 28px;
+  background: linear-gradient(96deg, var(--f-lime) 13%, var(--f-cyan) 98%);
+  border: none;
+  box-shadow: 0 4px 18px rgba(48,211,255,.22), 0 2px 8px rgba(0,0,0,.08);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  overflow: hidden;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.reveal-btn:hover .btn-body {
+  transform: scale(1.04);
+  box-shadow: 0 6px 28px rgba(48,211,255,.35), 0 4px 14px rgba(0,0,0,.1);
+}
+.reveal-btn:active .btn-body { transform: scale(.96); }
+
+/* shimmer sweep on CTA */
+.btn-body::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.28) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: btnSweep 2s ease-in-out infinite;
+}
+@keyframes btnSweep {
+  0%  { background-position: 200% 0; }
+  100%{ background-position: -200% 0; }
+}
+
+.btn-text {
+  font-size: 16px; font-weight: 700; letter-spacing: .5px;
+  color: var(--f-cta-text); position: relative; z-index: 2;
+}
+.btn-icon {
+  font-size: 17px; position: relative; z-index: 2;
+  animation: btnIconWiggle 3s ease-in-out infinite;
+}
+@keyframes btnIconWiggle {
+  0%,100%{ transform: rotate(-8deg) scale(1); }
+  50%    { transform: rotate(8deg) scale(1.18); }
+}
+
+/* ─── COUNTDOWN ──────────────────────────────────────────── */
+.countdown-wrap {
+  display: none; flex-direction: column; align-items: center; gap: 5px;
+}
+.countdown-wrap.show { display: flex; }
+
+.cd-label {
+  font-size: 12px; font-weight: 500; letter-spacing: .3px;
+  color: var(--f-text-3);
+}
+.cd-time {
+  font-size: 32px; font-weight: 700; letter-spacing: 2px;
+  color: var(--f-green); font-variant-numeric: tabular-nums;
+}
+.cd-sub {
+  font-size: 12px; color: var(--f-text-4);
+}
+
+/* ─── EARLY REFRESH ──────────────────────────────────────── */
+.refresh-wrap {
+  display: none; flex-direction: column; align-items: center; gap: 10px;
+}
+.refresh-wrap.show { display: flex; }
+
+.refresh-btns { display: flex; gap: 10px; }
+
+.refresh-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 18px; border-radius: 20px;
+  border: 1px solid var(--f-panel-b);
+  background: var(--f-panel);
+  cursor: pointer; transition: all .18s ease;
+  font-size: 13px; font-weight: 700; color: var(--f-text-2);
+  outline: none;
+  box-shadow: 0 1px 6px rgba(0,0,0,.06);
+}
+.refresh-btn:hover {
+  background: rgba(225,245,238,.97);
+  box-shadow: 0 3px 14px rgba(52,119,108,.15);
+  transform: translateY(-2px);
+}
+.refresh-btn:active { transform: translateY(0); }
+.refresh-icon { font-size: 16px; }
+.refresh-cost { font-weight: 700; }
+
+/* ─── GLOBAL FLASH ───────────────────────────────────────── */
+#flash {
+  position: fixed; inset: 0; z-index: 200;
+  pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.95), rgba(197,255,112,.4) 45%, transparent 70%);
+}
+#flash.fire { animation: flashPop .5s ease-out forwards; }
+@keyframes flashPop {
+  0%  { opacity: 0; }
+  15% { opacity: 1; }
+  100%{ opacity: 0; }
+}
+
+/* ─── SPARKLE CANVAS ─────────────────────────────────────── */
+#sparkles { position: fixed; inset: 0; z-index: 150; pointer-events: none; }
+
+/* ─── TOAST ──────────────────────────────────────────────── */
+#toast {
+  position: fixed; bottom: 40px; left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  padding: 10px 22px; border-radius: 20px;
+  background: rgba(235,248,241,.95); border: 1px solid var(--f-panel-b);
+  backdrop-filter: blur(12px);
+  font-size: 14px; font-weight: 500; color: var(--f-green);
+  z-index: 300; opacity: 0; white-space: nowrap;
+  transition: all .28s ease;
+  box-shadow: 0 4px 20px rgba(0,0,0,.1);
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 560px) {
+  :root { --card-w: 80px; --card-h: 106px; --card-r: 12px; }
+  .cards-grid { gap: 7px; }
+  .card-img    { width: 50px; height: 50px; }
+  .card-name   { font-size: 6.5px; }
+  .card-back-mark { font-size: 32px; }
+  .header-title{ font-size: 20px; }
+  .cd-time     { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<div class="aurora">
+  <div class="aurora-blob"></div>
+  <div class="aurora-blob"></div>
+  <div class="aurora-blob"></div>
+</div>
+
+<div id="flash"></div>
+<canvas id="sparkles"></canvas>
+<div id="toast"></div>
+
+<div class="page">
+
+  <header class="header">
+    <p class="header-eyebrow">Daily Forest Blessing</p>
+    <h1 class="header-title">Today's Pack</h1>
+    <p class="header-desc">8 sacred gifts from the forest spirits</p>
+  </header>
+
+  <div class="cards-grid" id="cardsGrid">
+    <div class="grid-aura"></div>
+  </div>
+
+  <div class="btn-section">
+
+    <button class="reveal-btn" id="revealBtn" onclick="startReveal()">
+      <div class="btn-ring"></div>
+      <div class="btn-ring"></div>
+      <div class="btn-ring"></div>
+      <div class="btn-body">
+        <span class="btn-icon">🌿</span>
+        <span class="btn-text">Open Pack</span>
+        <span class="btn-icon">🌿</span>
+      </div>
+    </button>
+
+    <div class="countdown-wrap" id="cdWrap">
+      <div class="cd-label">Next pack available in</div>
+      <div class="cd-time" id="cdTime">24:00:00</div>
+      <div class="cd-sub">or refresh early with</div>
+    </div>
+
+    <div class="refresh-wrap" id="refreshWrap">
+      <div class="refresh-btns">
+        <button class="refresh-btn" onclick="earlyRefresh('gem')">
+          <span class="refresh-icon">💎</span>
+          <span class="refresh-cost">×5</span>
+        </button>
+        <button class="refresh-btn" onclick="earlyRefresh('coin')">
+          <span class="refresh-icon">🪙</span>
+          <span class="refresh-cost">×200</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const POOL = [
+  { img: 'trees/01_Forest-Work_LV7 (3840-3840).png',    name: 'Harvest Tree'   },
+  { img: 'trees/luminie_7xxhdpi.png',                    name: 'Luminie'        },
+  { img: 'trees/wisteria_tree_73x.png',                  name: 'Wisteria'       },
+  { img: 'trees/tree_type_65_phase_product.svg',         name: 'Grove Sapling'  },
+  { img: 'trees/tree_type_85_phase_7xxhdpi.png',         name: 'Forest Elder'   },
+  { img: 'trees/tree_type_86_phase_7xxhdpi.png',         name: 'Twin Willow'    },
+  { img: 'trees/tree_type_96_phase_7xxhdpi.png',         name: 'Ember Oak'      },
+  { img: 'trees/tree_type_98_phase_productxxhdpi.png',   name: 'Crystal Pine'   },
+  { img: 'trees/tree_type_108_phase_4@3x.png',           name: 'Jade Maple'     },
+  { img: 'trees/tree_type_115_phase_4xxhdpi.png',        name: 'Moonlit Birch'  },
+  { img: 'trees/tree_type_117_phase_producthdpi.png',    name: 'Silver Fern'    },
+  { img: 'trees/tree_type_124_phase_4xxhdpi.png',        name: 'Coral Bloom'    },
+  { img: 'trees/tree_type_126_phase_productxhdpi.png',   name: 'Sakura'         },
+  { img: 'trees/tree_type_129_phase_productxhdpi.png',   name: 'Golden Maple'   },
+  { img: 'trees/tree_type_132_phase_productxhdpi.png',   name: 'Ancient Oak'    },
+  { img: 'trees/tree_type_135_phase_productxhdpi.png',   name: 'Flame Orchid'   },
+  { img: 'trees/tree_type_149_phase_productxxhdpi.png',  name: 'Dusk Cedar'     },
+  { img: 'trees/tree_type_150_phase_productxxhdpi.png',  name: 'Mystic Pine'    },
+];
+
+// Pick 8 unique random cards from the pool each pack
+function pickCards() {
+  const pool = [...POOL];
+  const picked = [];
+  for (let i = 0; i < 8 && pool.length > 0; i++) {
+    const idx = Math.floor(Math.random() * pool.length);
+    picked.push(pool.splice(idx, 1)[0]);
+  }
+  return picked;
+}
+
+let CARDS = pickCards();
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const S = { IDLE:'idle', REVEALING:'revealing', COUNTDOWN:'countdown' };
+let state = S.IDLE;
+let cdEnd = null, cdTick = null;
+let cardParticleLoops = [];   // per-card interval IDs
+
+/* ============================================================
+   (no stars canvas on light bg)
+   ============================================================ */
+
+/* ============================================================
+   SPARKLES (canvas)
+   ============================================================ */
+let spkCtx, spkParticles = [];
+function initSparkles() {
+  const c = document.getElementById('sparkles');
+  spkCtx = c.getContext('2d');
+  function resize() { c.width = innerWidth; c.height = innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  requestAnimationFrame(spkLoop);
+}
+function spkLoop() {
+  spkCtx.clearRect(0,0,spkCtx.canvas.width,spkCtx.canvas.height);
+  spkParticles = spkParticles.filter(p => p.life > 0);
+  for (const p of spkParticles) {
+    p.x += p.vx; p.y += p.vy; p.vy += p.grav;
+    p.vx *= .98; p.life -= p.decay;
+    const a = Math.max(0, p.life);
+    spkCtx.globalAlpha = a;
+    spkCtx.fillStyle = p.color;
+    if (p.star) {
+      drawStar(spkCtx, p.x, p.y, p.size);
+    } else {
+      spkCtx.beginPath();
+      spkCtx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+      spkCtx.fill();
+    }
+  }
+  spkCtx.globalAlpha = 1;
+  requestAnimationFrame(spkLoop);
+}
+function drawStar(ctx, x, y, r) {
+  ctx.save(); ctx.translate(x,y);
+  ctx.beginPath();
+  for (let i=0; i<5; i++) {
+    ctx.lineTo(Math.cos((18+i*72)*Math.PI/180)*r, -Math.sin((18+i*72)*Math.PI/180)*r);
+    ctx.lineTo(Math.cos((54+i*72)*Math.PI/180)*(r*.45), -Math.sin((54+i*72)*Math.PI/180)*(r*.45));
+  }
+  ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function emitSparkles(cx, cy, count, spread, colors) {
+  colors = colors || ['#c5ff70','#30d3ff','#ffffff','#34776c','#79c9a0'];
+  for (let i=0; i<count; i++) {
+    const angle = Math.random()*Math.PI*2;
+    const speed = .8 + Math.random()*spread;
+    spkParticles.push({
+      x: cx + (Math.random()-.5)*20,
+      y: cy + (Math.random()-.5)*20,
+      vx: Math.cos(angle)*speed,
+      vy: Math.sin(angle)*speed - 1,
+      grav: .04,
+      size: .8 + Math.random()*3.5,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      life: .7 + Math.random()*.5,
+      decay: .012 + Math.random()*.012,
+      star: Math.random() > .65,
+    });
+  }
+}
+
+/* ============================================================
+   PER-CARD PARTICLE CANVAS
+   ============================================================ */
+function startCardParticles(idx) {
+  const canvas = document.getElementById(`cpx-${idx}`);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+  const particles = [];
+
+  const colors = ['#34776c','#c5ff70','#30d3ff','#ffffff','#79c9a0'];
+  function spawn() {
+    if (state !== S.IDLE) return;
+    const x = 8 + Math.random() * (canvas.width - 16);
+    particles.push({ x, y: canvas.height, vx:(Math.random()-.5)*1.2, vy:-.4-Math.random()*1.2,
+                     life:1, decay:.008+Math.random()*.01,
+                     size:.8+Math.random()*1.6, color:colors[Math.floor(Math.random()*colors.length)] });
+  }
+  const id = setInterval(() => { if (state!==S.IDLE){clearInterval(id);ctx.clearRect(0,0,canvas.width,canvas.height);return;} spawn(); }, 350);
+  cardParticleLoops.push(id);
+
+  function loop() {
+    if (state !== S.IDLE) { ctx.clearRect(0,0,canvas.width,canvas.height); return; }
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for (let i=particles.length-1; i>=0; i--) {
+      const p = particles[i];
+      p.x += p.vx; p.y += p.vy; p.life -= p.decay;
+      if (p.life <= 0) { particles.splice(i,1); continue; }
+      ctx.globalAlpha = p.life*.7;
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+function stopCardParticles() {
+  cardParticleLoops.forEach(id => clearInterval(id));
+  cardParticleLoops = [];
+}
+
+/* ============================================================
+   RENDER CARDS
+   ============================================================ */
+function renderCards() {
+  const grid = document.getElementById('cardsGrid');
+  // preserve aura div
+  const aura = grid.querySelector('.grid-aura');
+  grid.innerHTML = '';
+  grid.appendChild(aura);
+
+  CARDS.forEach((card, i) => {
+    const wrap = document.createElement('div');
+    wrap.className = `card-wrap`;
+    wrap.id = `cw-${i}`;
+    wrap.innerHTML = `
+      <div class="card-inner" id="ci-${i}">
+        <div class="card-face card-back">
+          <div class="card-back-glow"></div>
+          <div class="card-back-mark">？</div>
+          <canvas class="card-px-canvas" id="cpx-${i}"></canvas>
+        </div>
+        <div class="card-face card-front" id="cf-${i}">
+          <div class="card-halo"></div>
+          <img class="card-img" src="${card.img}" alt="${card.name}">
+          <div class="card-name">${card.name}</div>
+        </div>
+      </div>
+    `;
+    grid.appendChild(wrap);
+  });
+
+  CARDS.forEach((_, i) => startCardParticles(i));
+}
+
+/* ============================================================
+   REVEAL SEQUENCE
+   ============================================================ */
+async function startReveal() {
+  if (state !== S.IDLE) return;
+  state = S.REVEALING;
+  document.getElementById('revealBtn').disabled = true;
+  stopCardParticles();
+
+  // --- Global flash ---
+  const flash = document.getElementById('flash');
+  flash.classList.add('fire');
+  setTimeout(()=>flash.classList.remove('fire'), 600);
+
+  await wait(200);
+
+  // --- Flip all cards simultaneously with tiny organic jitter ---
+  await Promise.all(CARDS.map((_, i) => {
+    const jitter = Math.random() * 80; // 0–80ms feels simultaneous but organic
+    return new Promise(resolve => setTimeout(() => flipCard(i).then(resolve), jitter));
+  }));
+
+  // --- Second wave of sparkles after all cards land ---
+  emitSparkles(innerWidth/2, innerHeight*.42, 70, 4.5);
+
+  await wait(400);
+  state = S.COUNTDOWN;
+  beginCountdown();
+}
+
+async function flipCard(i) {
+  return new Promise(resolve => {
+    const inner = document.getElementById(`ci-${i}`);
+    const wrap  = document.getElementById(`cw-${i}`);
+    const rect  = wrap.getBoundingClientRect();
+    const cx = rect.left + rect.width/2;
+    const cy = rect.top + rect.height/2;
+
+    inner.classList.add('flip');
+
+    // mid-flip: shine + sparkles
+    setTimeout(() => {
+      const front = document.getElementById(`cf-${i}`);
+      const shine = document.createElement('div');
+      shine.className = 'card-front-shine';
+      front.appendChild(shine);
+      setTimeout(() => shine.remove(), 700);
+
+      const colors = ['#c5ff70','#30d3ff','#ffffff','#79c9a0','#34776c'];
+      emitSparkles(cx, cy, 14, 2.5, colors);
+
+      wrap.classList.add('revealed');
+    }, 430);
+
+    setTimeout(resolve, 550);
+  });
+}
+
+/* ============================================================
+   COUNTDOWN
+   ============================================================ */
+function beginCountdown() {
+  document.getElementById('revealBtn').style.display = 'none';
+  document.getElementById('cdWrap').classList.add('show');
+  document.getElementById('refreshWrap').classList.add('show');
+
+  cdEnd = Date.now() + 24*3600*1000;
+  tickCountdown();
+  cdTick = setInterval(tickCountdown, 1000);
+}
+
+function tickCountdown() {
+  const rem = Math.max(0, cdEnd - Date.now());
+  if (rem === 0) { clearInterval(cdTick); resetToIdle(); return; }
+  const h = Math.floor(rem/3600000);
+  const m = Math.floor((rem%3600000)/60000);
+  const s = Math.floor((rem%60000)/1000);
+  document.getElementById('cdTime').textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+}
+
+/* ============================================================
+   EARLY REFRESH
+   ============================================================ */
+function earlyRefresh(type) {
+  clearInterval(cdTick);
+  toast(type==='gem' ? '💎 5 gems spent — New pack ready!' : '🪙 200 coins spent — New pack ready!');
+  resetToIdle();
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+function resetToIdle() {
+  state = S.IDLE;
+  cdEnd = null;
+  document.getElementById('cdWrap').classList.remove('show');
+  document.getElementById('refreshWrap').classList.remove('show');
+  const btn = document.getElementById('revealBtn');
+  btn.style.display = ''; btn.disabled = false;
+
+  setTimeout(() => {
+    CARDS = pickCards();
+    renderCards();
+    const cx = innerWidth/2, cy = innerHeight*.42;
+    emitSparkles(cx, cy, 30, 3);
+  }, 300);
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'), 2800);
+}
+
+/* ============================================================
+   UTILS
+   ============================================================ */
+function wait(ms) { return new Promise(r=>setTimeout(r,ms)); }
+function pad(n) { return String(n).padStart(2,'0'); }
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+initSparkles();
+renderCards();
+</script>
+</body>
+</html>
